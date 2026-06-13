@@ -1,19 +1,35 @@
 <mat-card>
-
   <mat-card-title>
-    Login
+    Standard Login
   </mat-card-title>
 
   <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="login()">
+      <mat-form-field appearance="fill" style="width: 100%; margin-bottom: 16px;">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="you@example.com" autocomplete="username" />
+        <mat-error *ngIf="email?.hasError('required')">
+          Email is required.
+        </mat-error>
+        <mat-error *ngIf="email?.hasError('email')">
+          Enter a valid email address.
+        </mat-error>
+      </mat-form-field>
 
-    <button
-      mat-raised-button
-      color="primary"
-      (click)="login()">
+      <mat-form-field appearance="fill" style="width: 100%; margin-bottom: 24px;">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" placeholder="Password" autocomplete="current-password" />
+        <mat-error *ngIf="password?.hasError('required')">
+          Password is required.
+        </mat-error>
+        <mat-error *ngIf="password?.hasError('minlength')">
+          Password must be at least 6 characters.
+        </mat-error>
+      </mat-form-field>
 
-      Login
-    </button>
-
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+        Login
+      </button>
+    </form>
   </mat-card-content>
-
 </mat-card>
